@@ -1,0 +1,66 @@
+#@UGENE_WORKFLOW
+#Digest a GenBank plasmid/fragment with OpenCloning and write every fragment as GenBank into an output folder.
+
+workflow "OpenCloning Restriction Digest" {
+    read-frag1 {
+        type:read-sequence;
+        name:"Read fragment 1";
+        merge-gap:10;
+        mode:0;
+    }
+    oc-digest {
+        type:oc_digest;
+        name:"OpenCloning Restriction Digest";
+        enzymes:"EcoRI";
+    }
+
+    read-frag1.sequence->oc-digest.in1.sequence
+    read-frag1.annotations->oc-digest.in1.annotations
+
+    .meta {
+        visual {
+            read-frag1 {
+                pos:"-720 -645";
+                style:ext;
+                bg-color-ext:"0 128 128 64";
+                out-sequence.angle:360;
+            }
+            oc-digest {
+                pos:"-360 -645";
+                style:ext;
+                bg-color-ext:"0 96 128 64";
+                in1.angle:180;
+            }
+        }
+        wizard {
+            name:"OpenCloning Restriction Digest Wizard";
+            auto-run: true;
+            page {
+                id:1;
+                next:2;
+                title:"Input plasmid / fragment (GenBank)";
+                parameters-area {
+                    read-frag1.url-in {
+                        type:datasets;
+                    }
+                }
+            }
+            page {
+                id:2;
+                title:"Parameters";
+                parameters-area {
+                    group {
+                        title:"OpenCloning settings";
+                        label-size:160;
+                        oc-digest.enzymes {
+                            label:"Enzymes (comma-separated)";
+                        }
+                        oc-digest.out-dir {
+                            label:"Output folder";
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

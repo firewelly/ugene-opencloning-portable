@@ -1,0 +1,62 @@
+#@UGENE_WORKFLOW
+
+"oc_golden_gate3" {
+    .inputs {
+        in1 {
+            name:"Fragment 1";
+            type:Sequence_with_annotations;
+            format:genbank;
+            description:"First assembly fragment (GenBank with annotations)";
+        }
+        in2 {
+            name:"Fragment 2";
+            type:Sequence_with_annotations;
+            format:genbank;
+            description:"Second assembly fragment (GenBank with annotations)";
+        }
+        in3 {
+            name:"Fragment 3";
+            type:Sequence_with_annotations;
+            format:genbank;
+            description:"Third assembly fragment (GenBank with annotations)";
+        }
+    }
+    .outputs {
+        out {
+            name:"Assembled plasmid";
+            type:Sequence_with_annotations;
+            format:genbank;
+            description:"Restriction-ligation product (GenBank with annotations)";
+        }
+    }
+    .attributes {
+        enzymes {
+            name:"Enzymes";
+            type:String;
+            default-value:"BsaI";
+            description:"Comma-separated restriction enzymes, e.g. BsaI";
+        }
+        circular-only {
+            name:"Circular only";
+            type:Boolean;
+            default-value:"true";
+            description:"Only return circular assembly products";
+        }
+        sort-by-recognition-sites {
+            name:"Prefer products without enzyme sites";
+            type:Boolean;
+            default-value:"true";
+            description:"Prefer products that lost the Type IIS recognition site";
+        }
+        product-name {
+            name:"Product name";
+            type:String;
+            default-value:"OpenCloning_GoldenGate_product";
+            description:"Name written to the output GenBank LOCUS";
+        }
+    }
+    name:"OpenCloning Golden Gate (3 fragments)";
+    use-integrated-tool:false;
+    cmdline:"%UCUST_OPENCLONING_BRIDGE% restriction-ligation --input $in1 --input $in2 --input $in3 --enzymes $enzymes --circular-only $circular-only --sort-by-recognition-sites $sort-by-recognition-sites --output $out --name $product-name";
+    description:"Assemble three GenBank fragments with OpenCloning restriction-ligation (Golden Gate).";
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ugeneExternalToolConfig version="1.0">
+  <id>opencloning_bridge</id>
+  <name>OpenCloning Bridge</name>
+  <executableName>oc-bridge.exe</executableName>
+  <executableFullPath>../opencloning/bridge/oc-bridge.exe</executableFullPath>
+  <description>Portable OpenCloning 3.5.0 bridge for in-silico cloning (Gibson assembly, Golden Gate, PCR).</description>
+  <version>3.5.0</version>
+  <toolkitName>OpenCloning</toolkitName>
+</ugeneExternalToolConfig>

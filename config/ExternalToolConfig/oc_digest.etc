@@ -1,0 +1,30 @@
+#@UGENE_WORKFLOW
+
+"oc_digest" {
+    .inputs {
+        in1 {
+            name:"Input DNA";
+            type:Sequence_with_annotations;
+            format:genbank;
+            description:"Plasmid or fragment to digest (GenBank with annotations)";
+        }
+    }
+    .attributes {
+        enzymes {
+            name:"Enzymes";
+            type:String;
+            default-value:"EcoRI";
+            description:"Comma-separated restriction enzymes, e.g. EcoRI,BamHI";
+        }
+        out-dir {
+            name:"Output folder";
+            type:Output_dir_URL;
+            description:"Folder where each digested fragment is written as GenBank";
+            add-to-dashboard:true;
+        }
+    }
+    name:"OpenCloning Restriction Digest";
+    use-integrated-tool:false;
+    cmdline:"%UCUST_OPENCLONING_BRIDGE% digest --input $in1 --enzymes $enzymes --out-dir $out-dir";
+    description:"Digest a GenBank sequence with OpenCloning and write each fragment to the output folder.";
+}

@@ -1,0 +1,12 @@
+LOCUS       pcr_template              31 bp    DNA     linear   UNK 01-JAN-1980
+DEFINITION  description.
+ACCESSION   id
+VERSION     id
+KEYWORDS    .
+SOURCE      
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+ORIGIN
+        1 ttttacgtac gtaaaaaagc gcgcgctttt t
+//

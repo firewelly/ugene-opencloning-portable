@@ -1,0 +1,28 @@
+# 常用克隆酶切位点集合（draw_plasmid_map.py 默认集）
+# 每行一个酶名，# 开头为注释；大小写不敏感
+EcoRI
+BamHI
+HindIII
+XhoI
+SalI
+PstI
+KpnI
+SmaI
+XbaI
+SpeI
+NheI
+SacI
+BglII
+NcoI
+NdeI
+NotI
+EagI
+MluI
+AatII
+SbfI
+AgeI
+SphI
+AscI
+PacI
+SwaI
+EcoRV

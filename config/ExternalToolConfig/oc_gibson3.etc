@@ -1,0 +1,56 @@
+#@UGENE_WORKFLOW
+
+"oc_gibson3" {
+    .inputs {
+        in1 {
+            name:"Fragment 1";
+            type:Sequence_with_annotations;
+            format:genbank;
+            description:"First assembly fragment (GenBank with annotations)";
+        }
+        in2 {
+            name:"Fragment 2";
+            type:Sequence_with_annotations;
+            format:genbank;
+            description:"Second assembly fragment (GenBank with annotations)";
+        }
+        in3 {
+            name:"Fragment 3";
+            type:Sequence_with_annotations;
+            format:genbank;
+            description:"Third assembly fragment (GenBank with annotations)";
+        }
+    }
+    .outputs {
+        out {
+            name:"Assembled plasmid";
+            type:Sequence_with_annotations;
+            format:genbank;
+            description:"Gibson assembly product (GenBank with annotations)";
+        }
+    }
+    .attributes {
+        min-homology {
+            name:"Minimal homology (bp)";
+            type:Integer;
+            default-value:"40";
+            description:"Minimum overlap length between consecutive fragments";
+        }
+        circular-only {
+            name:"Circular only";
+            type:Boolean;
+            default-value:"true";
+            description:"Only return circular assembly products";
+        }
+        product-name {
+            name:"Product name";
+            type:String;
+            default-value:"OpenCloning_product";
+            description:"Name written to the output GenBank LOCUS";
+        }
+    }
+    name:"OpenCloning Gibson Assembly (3 fragments)";
+    use-integrated-tool:false;
+    cmdline:"%UCUST_OPENCLONING_BRIDGE% gibson --input $in1 --input $in2 --input $in3 --output $out --min-homology $min-homology --circular-only $circular-only --name $product-name";
+    description:"Assemble three GenBank fragments with OpenCloning Gibson assembly.";
+}

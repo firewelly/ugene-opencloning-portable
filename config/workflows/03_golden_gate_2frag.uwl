@@ -1,0 +1,119 @@
+#@UGENE_WORKFLOW
+#Assemble two GenBank fragments with OpenCloning restriction-ligation (Golden Gate). Set enzyme(s), circular-only, preference for loss of recognition sites and product name.
+
+workflow "OpenCloning Golden Gate (2 fragments)" {
+    read-frag1 {
+        type:read-sequence;
+        name:"Read fragment 1";
+        merge-gap:10;
+        mode:0;
+    }
+    read-frag2 {
+        type:read-sequence;
+        name:"Read fragment 2";
+        merge-gap:10;
+        mode:0;
+    }
+    oc-gg {
+        type:oc_golden_gate;
+        name:"OpenCloning Golden Gate";
+        enzymes:"BsaI";
+        circular-only:true;
+        sort-by-recognition-sites:true;
+        product-name:"OpenCloning_GoldenGate_product";
+    }
+    write-product {
+        type:write-sequence;
+        name:"Write product";
+        document-format:genbank;
+        write-mode:2;
+        accumulate:false;
+        url-out:golden_gate_product.gb;
+    }
+
+    read-frag1.sequence->oc-gg.in1.sequence
+    read-frag1.annotations->oc-gg.in1.annotations
+    read-frag2.sequence->oc-gg.in2.sequence
+    read-frag2.annotations->oc-gg.in2.annotations
+    oc-gg.sequence->write-product.in-sequence.sequence
+    oc-gg.annotations->write-product.in-sequence.annotations
+
+    .meta {
+        visual {
+            read-frag1 {
+                pos:"-720 -645";
+                style:ext;
+                bg-color-ext:"0 128 128 64";
+                out-sequence.angle:360;
+            }
+            read-frag2 {
+                pos:"-720 -465";
+                style:ext;
+                bg-color-ext:"0 128 128 64";
+                out-sequence.angle:360;
+            }
+            oc-gg {
+                pos:"-360 -555";
+                style:ext;
+                bg-color-ext:"0 96 128 64";
+                in1.angle:180;
+                in2.angle:180;
+            }
+            write-product {
+                pos:"-60 -555";
+                style:ext;
+                bg-color-ext:"0 128 128 64";
+                in-sequence.angle:180;
+            }
+        }
+        wizard {
+            name:"OpenCloning Golden Gate Wizard";
+            auto-run: true;
+            page {
+                id:1;
+                next:2;
+                title:"Fragment 1 (GenBank)";
+                parameters-area {
+                    read-frag1.url-in {
+                        type:datasets;
+                    }
+                }
+            }
+            page {
+                id:2;
+                next:3;
+                title:"Fragment 2 (GenBank)";
+                parameters-area {
+                    read-frag2.url-in {
+                        type:datasets;
+                    }
+                }
+            }
+            page {
+                id:3;
+                title:"Parameters & output";
+                parameters-area {
+                    group {
+                        title:"OpenCloning settings";
+                        label-size:160;
+                        oc-gg.enzymes {
+                            label:"Enzymes (comma-separated)";
+                        }
+                        oc-gg.circular-only {
+                            label:"Only circular products";
+                        }
+                        oc-gg.sort-by-recognition-sites {
+                            label:"Prefer products without enzyme sites";
+                        }
+                        oc-gg.product-name {
+                            label:"Product name";
+                        }
+                        write-product.url-out {
+                            label:"Assembled plasmid (GenBank)";
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

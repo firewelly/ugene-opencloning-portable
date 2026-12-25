@@ -1,0 +1,50 @@
+#@UGENE_WORKFLOW
+
+"oc_pcr" {
+    .inputs {
+        in1 {
+            name:"Template";
+            type:Sequence_with_annotations;
+            format:genbank;
+            description:"PCR template (GenBank with annotations)";
+        }
+    }
+    .outputs {
+        out {
+            name:"PCR product";
+            type:Sequence_with_annotations;
+            format:genbank;
+            description:"PCR product (GenBank with annotations)";
+        }
+    }
+    .attributes {
+        forward {
+            name:"Forward primer";
+            type:String;
+            default-value:"";
+            description:"Forward primer sequence (5'->3')";
+        }
+        reverse {
+            name:"Reverse primer";
+            type:String;
+            default-value:"";
+            description:"Reverse primer sequence (5'->3')";
+        }
+        min-annealing {
+            name:"Minimal annealing (bp)";
+            type:Integer;
+            default-value:"14";
+            description:"Minimum number of bases that must anneal to the template";
+        }
+        product-name {
+            name:"Product name";
+            type:String;
+            default-value:"OpenCloning_PCR_product";
+            description:"Name written to the output GenBank LOCUS";
+        }
+    }
+    name:"OpenCloning PCR";
+    use-integrated-tool:false;
+    cmdline:"%UCUST_OPENCLONING_BRIDGE% pcr --template $in1 --forward $forward --reverse $reverse --min-annealing $min-annealing --output $out --name $product-name";
+    description:"Run in-silico PCR with OpenCloning.";
+}

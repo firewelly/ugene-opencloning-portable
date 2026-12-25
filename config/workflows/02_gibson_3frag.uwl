@@ -1,0 +1,140 @@
+#@UGENE_WORKFLOW
+#Assemble three GenBank fragments with OpenCloning Gibson assembly (in the order Fragment 1 -> 2 -> 3).
+
+workflow "OpenCloning Gibson Assembly (3 fragments)" {
+    read-frag1 {
+        type:read-sequence;
+        name:"Read fragment 1";
+        merge-gap:10;
+        mode:0;
+    }
+    read-frag2 {
+        type:read-sequence;
+        name:"Read fragment 2";
+        merge-gap:10;
+        mode:0;
+    }
+    read-frag3 {
+        type:read-sequence;
+        name:"Read fragment 3";
+        merge-gap:10;
+        mode:0;
+    }
+    oc-gibson {
+        type:oc_gibson3;
+        name:"OpenCloning Gibson Assembly (3 fragments)";
+        min-homology:40;
+        circular-only:true;
+        product-name:"OpenCloning_Gibson3_product";
+    }
+    write-product {
+        type:write-sequence;
+        name:"Write product";
+        document-format:genbank;
+        write-mode:2;
+        accumulate:false;
+        url-out:gibson3_product.gb;
+    }
+
+    read-frag1.sequence->oc-gibson.in1.sequence
+    read-frag1.annotations->oc-gibson.in1.annotations
+    read-frag2.sequence->oc-gibson.in2.sequence
+    read-frag2.annotations->oc-gibson.in2.annotations
+    read-frag3.sequence->oc-gibson.in3.sequence
+    read-frag3.annotations->oc-gibson.in3.annotations
+    oc-gibson.sequence->write-product.in-sequence.sequence
+    oc-gibson.annotations->write-product.in-sequence.annotations
+
+    .meta {
+        visual {
+            read-frag1 {
+                pos:"-720 -645";
+                style:ext;
+                bg-color-ext:"0 128 128 64";
+                out-sequence.angle:360;
+            }
+            read-frag2 {
+                pos:"-720 -465";
+                style:ext;
+                bg-color-ext:"0 128 128 64";
+                out-sequence.angle:360;
+            }
+            read-frag3 {
+                pos:"-720 -285";
+                style:ext;
+                bg-color-ext:"0 128 128 64";
+                out-sequence.angle:360;
+            }
+            oc-gibson {
+                pos:"-360 -465";
+                style:ext;
+                bg-color-ext:"0 96 128 64";
+                in1.angle:180;
+                in2.angle:180;
+                in3.angle:180;
+            }
+            write-product {
+                pos:"-60 -465";
+                style:ext;
+                bg-color-ext:"0 128 128 64";
+                in-sequence.angle:180;
+            }
+        }
+        wizard {
+            name:"OpenCloning Gibson Assembly (3 fragments) Wizard";
+            auto-run: true;
+            page {
+                id:1;
+                next:2;
+                title:"Fragment 1 (GenBank)";
+                parameters-area {
+                    read-frag1.url-in {
+                        type:datasets;
+                    }
+                }
+            }
+            page {
+                id:2;
+                next:3;
+                title:"Fragment 2 (GenBank)";
+                parameters-area {
+                    read-frag2.url-in {
+                        type:datasets;
+                    }
+                }
+            }
+            page {
+                id:3;
+                next:4;
+                title:"Fragment 3 (GenBank)";
+                parameters-area {
+                    read-frag3.url-in {
+                        type:datasets;
+                    }
+                }
+            }
+            page {
+                id:4;
+                title:"Parameters & output";
+                parameters-area {
+                    group {
+                        title:"OpenCloning settings";
+                        label-size:160;
+                        oc-gibson.min-homology {
+                            label:"Minimal homology (bp)";
+                        }
+                        oc-gibson.circular-only {
+                            label:"Only circular products";
+                        }
+                        oc-gibson.product-name {
+                            label:"Product name";
+                        }
+                        write-product.url-out {
+                            label:"Assembled plasmid (GenBank)";
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,92 @@
+#@UGENE_WORKFLOW
+#Run in-silico PCR with OpenCloning. Pick a GenBank template, enter forward/reverse primers (5'->3'), annealing length and product name.
+
+workflow "OpenCloning PCR" {
+    read-frag1 {
+        type:read-sequence;
+        name:"Read template 1";
+        merge-gap:10;
+        mode:0;
+    }
+    oc-pcr {
+        type:oc_pcr;
+        name:"OpenCloning PCR";
+        min-annealing:14;
+        product-name:"OpenCloning_PCR_product";
+    }
+    write-product {
+        type:write-sequence;
+        name:"Write product";
+        document-format:genbank;
+        write-mode:2;
+        accumulate:false;
+        url-out:pcr_product.gb;
+    }
+
+    read-frag1.sequence->oc-pcr.in1.sequence
+    read-frag1.annotations->oc-pcr.in1.annotations
+    oc-pcr.sequence->write-product.in-sequence.sequence
+    oc-pcr.annotations->write-product.in-sequence.annotations
+
+    .meta {
+        visual {
+            read-frag1 {
+                pos:"-720 -645";
+                style:ext;
+                bg-color-ext:"0 128 128 64";
+                out-sequence.angle:360;
+            }
+            oc-pcr {
+                pos:"-360 -645";
+                style:ext;
+                bg-color-ext:"0 96 128 64";
+                in1.angle:180;
+            }
+            write-product {
+                pos:"-60 -645";
+                style:ext;
+                bg-color-ext:"0 128 128 64";
+                in-sequence.angle:180;
+            }
+        }
+        wizard {
+            name:"OpenCloning PCR Wizard";
+            auto-run: true;
+            page {
+                id:1;
+                next:2;
+                title:"Template (GenBank)";
+                parameters-area {
+                    read-frag1.url-in {
+                        type:datasets;
+                    }
+                }
+            }
+            page {
+                id:2;
+                title:"Parameters & output";
+                parameters-area {
+                    group {
+                        title:"OpenCloning settings";
+                        label-size:160;
+                        oc-pcr.forward {
+                            label:"Forward primer (5'->3')";
+                        }
+                        oc-pcr.reverse {
+                            label:"Reverse primer (5'->3')";
+                        }
+                        oc-pcr.min-annealing {
+                            label:"Minimal annealing (bp)";
+                        }
+                        oc-pcr.product-name {
+                            label:"Product name";
+                        }
+                        write-product.url-out {
+                            label:"PCR product (GenBank)";
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
