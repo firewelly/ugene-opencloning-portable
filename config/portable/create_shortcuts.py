@@ -4,6 +4,8 @@
 Creates in the package root (and on the current user's Desktop):
   - "UGENE + OpenCloning.lnk" -> <root>\\启动UGENE-OpenCloning.bat   (icons\\ugene.ico)
   - "OpenCloning MCP.lnk"     -> <root>\\启动OpenCloningMCP.bat      (icons\\opencloning.ico)
+  - "OpenCloning Web.lnk"     -> <root>\\启动OpenCloningWeb.bat      (icons\\opencloning.ico)
+  - "流程启动器.lnk"           -> <root>\\UGENE-OpenCloning-Launcher.exe (icons\\ugene.ico)
 
 Each .lnk stores a RELATIVE_PATH (HasRelativePath flag) so it keeps working when the whole
 portable folder is moved/copied/extracted elsewhere. The Desktop shortcuts are generated
@@ -110,6 +112,7 @@ def main(argv=None) -> int:
     root = Path(args.root).resolve() if args.root else Path(__file__).resolve().parent
     ugene_bat = find_launcher(root, "UGENE-OpenCloning.bat")
     mcp_bat = find_launcher(root, "OpenCloningMCP.bat")
+    web_bat = find_launcher(root, "OpenCloningWeb.bat")
     ugene_icon = root / "icons" / "ugene.ico"
     oc_icon = root / "icons" / "opencloning.ico"
     for icon in (ugene_icon, oc_icon):
@@ -121,6 +124,8 @@ def main(argv=None) -> int:
          "UGENE 53.1 + OpenCloning portable (Geneious-style theme)"),
         ("OpenCloning MCP.lnk", mcp_bat, oc_icon,
          "OpenCloning MCP server (http://localhost:8002/mcp)"),
+        ("OpenCloning Web.lnk", web_bat, oc_icon,
+         "OpenCloning local web app (http://127.0.0.1:8000)"),
         ("流程启动器.lnk", root / "UGENE-OpenCloning-Launcher.exe", ugene_icon,
          "UGENE x OpenCloning 流程启动器（选择 Gibson / Golden Gate / PCR / 酶切等）"),
     ]

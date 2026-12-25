@@ -84,15 +84,17 @@ def main() -> int:
         "rem Portable UGENE + OpenCloning launcher (QT_FONT_DPI=96 for 150%% DPI displays).\n"
         "cd /d \"%~dp0UGENE\"\n"
         "set QT_FONT_DPI=96\n"
-        "start \"\" \"%~dp0UGENE\\ugeneui.exe\" %*\n",
+        "set UGENE_WORKFLOW_OUTPUT_DIR=%~dp0workflow_output\n"
+        "start \"\" \"%~dp0UGENE\\ugeneui.exe\" -workflow-output-dir \"%~dp0workflow_output\" %*\n",
         encoding="ascii",
     )
 
-    print("installing skills, MCP files, docs and launchers")
+    print("installing skills, MCP files, local web app, docs and launchers")
     ignore_pyc = shutil.ignore_patterns("__pycache__", "*.pyc")
     copy_tree(ROOT / "skill" / "vector-design", oc / "skill" / "vector-design", ignore=ignore_pyc)
     copy_tree(ROOT / "skill" / "plasmid-map", oc / "skill" / "plasmid-map", ignore=ignore_pyc)
     copy_tree(ROOT / "config" / "portable" / "mcp", oc / "mcp", ignore=ignore_pyc)
+    copy_tree(ROOT / "config" / "web", oc / "web", ignore=ignore_pyc)
     shutil.copy2(ROOT / "config" / "portable" / "README-Portable.md", DIST / "README-Portable.md")
     shutil.copy2(ROOT / "config" / "portable" / "RELEASE_NOTES.md", DIST / "RELEASE_NOTES.md")
     copy_tree(ROOT / "config" / "portable" / "THIRD_PARTY_LICENSES", DIST / "THIRD_PARTY_LICENSES", ignore=ignore_pyc)
@@ -112,6 +114,21 @@ def main() -> int:
         "  exit /b 9009\n"
         ")\n"
         "\"%PY%\" \"%~dp0create_shortcuts.py\" %*\n"
+        "pause\n",
+        encoding="ascii",
+    )
+
+    (DIST / "启动OpenCloningWeb.bat").write_text(
+        "@echo off\n"
+        "setlocal\n"
+        "set \"HERE=%~dp0\"\n"
+        "set \"PY=%HERE%UGENE\\opencloning\\runtime\\python\\python.exe\"\n"
+        "if not exist \"%PY%\" (\n"
+        "  echo [OpenCloning web] bundled python not found: \"%PY%\"\n"
+        "  exit /b 9009\n"
+        ")\n"
+        "\"%PY%\" \"%HERE%UGENE\\opencloning\\web\\opencloning_web.py\"\n"
+        "echo.\n"
         "pause\n",
         encoding="ascii",
     )

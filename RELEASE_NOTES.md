@@ -6,8 +6,9 @@
 ## 这个包是什么
 
 面向载体设计（vector design / plasmid construction）的 UGENE 便携增强版：
-UGENE 53.1 + OpenCloning 3.5.0 后端 + 独立的 in-silico 克隆桥接层 + 6 个向导式工作流
-+ Geneious Prime 风格配色与陌生化设置 + `vector-design` / `plasmid-map` 技能 + 可选 MCP server。
+UGENE 53.1 + OpenCloning 3.5.0（桥接 + 本地网页版）+ 独立的 in-silico 克隆桥接层 + 6 个向导式工作流
++ Geneious Prime 风格配色与陌生化设置 + `vector-design` / `plasmid-map` 技能 + 可选 MCP server
++ 8 语言图形启动器。
 
 针对的问题：UGENE 在序列分析、比对、NGS、系统发育和共享库方面很强，但**载体设计/克隆模拟
 功能薄弱**（缺少 Gibson、Golden Gate、Gateway、克隆引物设计、克隆谱系等）；同时 Geneious
@@ -23,13 +24,15 @@ UGENE 53.1 + OpenCloning 3.5.0 后端 + 独立的 in-silico 克隆桥接层 + 6 
 
 ```
 UGENE-53.1-OpenCloning-Geneious-Portable-v1.0.0/
-├── UGENE-OpenCloning-Launcher.exe   图形流程启动器（选择 6 个流程/工具/手册）
-├── 启动UGENE-OpenCloning.bat        启动 UGENE（QT_FONT_DPI=96，多文档窗口模式）
+├── UGENE-OpenCloning-Launcher.exe   图形启动器（6 流程 / 本地网页 / 工具 / 手册；8 种界面语言）
+├── 启动UGENE-OpenCloning.bat        启动 UGENE（QT_FONT_DPI=96，多文档窗口模式，自动设置 workflow_output）
+├── 启动OpenCloningWeb.bat          启动本地 OpenCloning 网页版（FastAPI + 内置 React 前端，自动开浏览器）
 ├── 启动OpenCloningMCP.bat          启动 OpenCloning MCP server (http://localhost:8002/mcp)
 ├── 安装vector-design技能.bat       安装 vector-design + plasmid-map 技能到用户目录
 ├── 配置ZCode-MCP.bat              把 OpenCloning MCP 写入 ZCode 用户配置（先备份）
 ├── 配置VSCode-MCP.bat             把 OpenCloning MCP 写入 VS Code 用户 mcp.json（先备份）
-├── 创建快捷方式.bat                生成相对路径快捷方式：UGENE + OpenCloning / OpenCloning MCP / 流程启动器
+├── 创建快捷方式.bat                生成相对路径快捷方式：UGENE + OpenCloning / OpenCloning MCP / OpenCloning Web / 流程启动器
+├── workflow_output/                工作流默认输出目录（启动器/bat 自动创建；每次运行一个子目录）
 ├── manual/                        离线手册（UGENE 用户手册 740 页 + OpenCloning 文档 + 修改说明 + 技能）
 ├── README-Portable.md              使用说明
 ├── RELEASE_NOTES.md                本文件
@@ -42,7 +45,8 @@ UGENE-53.1-OpenCloning-Geneious-Portable-v1.0.0/
     ├── data/workflow_samples/OpenCloning/*.uwl  6 个向导式工作流模板
     └── opencloning/
         ├── bridge/                 oc-bridge.exe + opencloning_bridge.py
-        ├── runtime/python/         独立 Python 3.12.16 + opencloning 3.5.0 + opencloning-mcp
+        ├── runtime/python/         独立 Python 3.12.16 + 完整内置 opencloning 3.5.0（非 editable）+ opencloning-mcp
+        ├── web/                    本地 OpenCloning 网页版（opencloning_web.py + frontend/ 构建产物）
         ├── workflows/              模板副本
         ├── examples/               frag1.gb, frag2.gb, pcr_template.gb, demo_vector.gb
         ├── skill/
@@ -79,8 +83,25 @@ UGENE-53.1-OpenCloning-Geneious-Portable-v1.0.0/
   酶切；向导里可选片段文件、参数和输出，运行结果写 GenBank 回 UGENE。
 - 打包独立 Python 3.12.16 运行时（python-build-standalone）与 OpenCloning 3.5.0 依赖
   （pydna、primer3-py、biopython 等），不依赖目标机器预装 Python。
+- **可移植性修复**：runtime 中 `opencloning` 改为完整内置包（复制到 `Lib/site-packages/opencloning`，
+  移除指向源码目录的 editable `.pth`），换机器/移动目录不再依赖 `sources/OpenCloning`。
 
-### C. 自动化与 AI 辅助（新增）
+### C. 本地 OpenCloning 网页版、多语言启动器与界面修复（本次更新）
+- **本地 OpenCloning 网页版**：从源码构建 React 前端（约 13 MB）并打包后端；启动器新增
+  “打开本地 OpenCloning 网页”按钮，根目录新增 `启动OpenCloningWeb.bat` 与 `OpenCloning Web.lnk`。
+  默认 `http://127.0.0.1:8000/`（端口占用自动顺延），自动打开浏览器；pLannotate/Assembler 默认关闭。
+- **启动器 8 种界面语言**：右上角下拉框，顺序为 `English`、`简体中文`、`繁體中文`、`Русский`、
+  `日本語`、`Français`、`한국어`、`Deutsch`（标题/流程/说明/按钮/状态/错误全部本地化）；
+  首次按 Windows 界面语言自动选择，切换后写入 `launcher_language.txt`，下次启动沿用。
+- **工作流“找不到界面”修复（两处）**：
+  1. 修正启动器 `flowFiles` 路径缺少 `UGENE\` 前缀（`opencloning\workflows\...` →
+     `UGENE\opencloning\workflows\...`），之前点击按钮报“工作流模板不存在”；
+  2. 启动器/`启动UGENE-OpenCloning.bat` 传入 `-workflow-output-dir <包>\workflow_output` 并设置
+     `UGENE_WORKFLOW_OUTPUT_DIR`，消除打开流程时阻塞向导的 `Choose Output Directory` 模态框。
+- 快捷方式新增 `OpenCloning Web.lnk`；全部仍为相对路径（整包移动仍可解析）。
+- 启动器主按钮重新排布，新增本地 OpenCloning 按钮并缩短全部语言按钮文字避免截断。
+
+### D. 自动化与 AI 辅助（新增）
 - `vector-design` 技能（项目源 `skill/vector-design/`）：SOP、命令速查、错误处理，
   `scripts/vd.py` 自动定位便携包并调用 bridge / `plasmid-map`。
 - `plasmid-map` 技能（Geneious 风格载体图 SVG+PNG 渲染，纯 Python 标准库）随包附带。
@@ -98,6 +119,12 @@ UGENE-53.1-OpenCloning-Geneious-Portable-v1.0.0/
   Restriction Digest（EcoRI+BamHI → 2 片段写入输出文件夹）。
 - Samples 面板列出 6 个 OpenCloning 模板；Elements 面板列出 6 个外部工具元素；整包改名后
   重启仍识别（相对路径与 UGENE.ini 清理）。
+- `tests/e2e_gui_test.py`：8 语言顺序/切换/保存/重启保持/恢复默认全部通过；6 个流程按钮均在
+  3.7–4.5 秒内直接打开对应向导窗口（无 Choose Output Directory 阻塞、无缺失弹窗）；本地 OpenCloning
+  按钮可启动网页服务并返回 200。
+- `tests/e2e_test.py`：新增验证 runtime 从 dist 内导入 opencloning、启动器 exe 内嵌 8 语言与
+  `-workflow-output-dir`、本地网页前端/`config.json`/酶列表/version API，全部通过。
+- 本地 OpenCloning 网页用 Playwright(Edge) 实测渲染完整界面，无控制台错误。
 - Release ZIP：CRC 校验通过；解压到全新目录后 `oc-bridge.exe doctor` 与 `vd.py doctor` 正常。
 
 ## 已知限制
@@ -107,7 +134,8 @@ UGENE-53.1-OpenCloning-Geneious-Portable-v1.0.0/
   sticky-end Ligation。
 - MCP server 为官方实验包（proof-of-concept），接口可能变化；使用前须先启动
   `启动OpenCloningMCP.bat`，地址用 `http://localhost:8002/mcp`。
-- pLannotate 自动注释需要外部服务，离线包不包含；CRISPR 目前仅有 OpenCloning HDR 模拟
+- pLannotate 自动注释需要外部服务，离线包不包含；本地 OpenCloning 网页中的 pLannotate 与实验性
+  Assembler 默认关闭；Addgene/NCBI 外部导入需要联网。CRISPR 目前仅有 OpenCloning HDR 模拟
   （需给定 guide），无 guide 设计/评分；不支持 AutoBuild、云协作/审计。
 - 本包为 in-silico 设计辅助，不替代湿实验验证。
 - 后续计划（P1）：bridge 增加克隆引物设计、Gateway、同源重组等命令及对应向导模板。
