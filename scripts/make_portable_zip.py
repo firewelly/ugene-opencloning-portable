@@ -21,7 +21,7 @@ VERSION = "v1.0.0"
 ROOT_NAME = f"UGENE-53.1-OpenCloning-Geneious-Portable-{VERSION}"
 OUT = DIST_ROOT / f"{ROOT_NAME}.zip"
 
-EXCLUDE_SUFFIXES = {".pyc", ".log"}
+EXCLUDE_SUFFIXES = {".pyc", ".log", ".lnk"}
 EXCLUDE_NAMES = {"opencloning_mcp.sqlite"}
 
 

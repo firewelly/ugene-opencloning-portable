@@ -36,6 +36,9 @@ vector/plasmid design and at helping Geneious users migrate to UGENE.
   - Bundled `opencloning-mcp 0.1.0` server + one-click registration helpers for ZCode and VS Code.
 - Extra utilities: `sanitize_ugene_ini.py` for making `UGENE.ini` relocatable, `vd.py doctor`,
   workflow generators and smoke tests.
+- Windows shortcuts + icons: `icons/ugene.ico`, `icons/opencloning.ico`, `create_shortcuts.ps1`
+  and `创建快捷方式.bat` (creates `UGENE + OpenCloning.lnk` and `OpenCloning MCP.lnk` in the
+  package root and on the Desktop).
 
 ## Verified
 

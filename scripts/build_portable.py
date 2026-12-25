@@ -96,6 +96,14 @@ def main() -> int:
     shutil.copy2(ROOT / "config" / "portable" / "README-Portable.md", DIST / "README-Portable.md")
     shutil.copy2(ROOT / "config" / "portable" / "RELEASE_NOTES.md", DIST / "RELEASE_NOTES.md")
     copy_tree(ROOT / "config" / "portable" / "THIRD_PARTY_LICENSES", DIST / "THIRD_PARTY_LICENSES", ignore=ignore_pyc)
+    copy_tree(ROOT / "config" / "portable" / "icons", DIST / "icons", ignore=ignore_pyc)
+    shutil.copy2(ROOT / "config" / "portable" / "create_shortcuts.ps1", DIST / "create_shortcuts.ps1")
+    (DIST / "创建快捷方式.bat").write_text(
+        "@echo off\n"
+        "powershell -NoProfile -ExecutionPolicy Bypass -File \"%~dp0create_shortcuts.ps1\" %*\n"
+        "pause\n",
+        encoding="ascii",
+    )
 
     (DIST / "启动OpenCloningMCP.bat").write_text(
         "@echo off\n"
