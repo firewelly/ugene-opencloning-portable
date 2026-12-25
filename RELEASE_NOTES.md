@@ -23,14 +23,18 @@ UGENE 53.1 + OpenCloning 3.5.0 后端 + 独立的 in-silico 克隆桥接层 + 6 
 
 ```
 UGENE-53.1-OpenCloning-Geneious-Portable-v1.0.0/
+├── UGENE-OpenCloning-Launcher.exe   图形流程启动器（选择 6 个流程/工具/手册）
 ├── 启动UGENE-OpenCloning.bat        启动 UGENE（QT_FONT_DPI=96，多文档窗口模式）
 ├── 启动OpenCloningMCP.bat          启动 OpenCloning MCP server (http://localhost:8002/mcp)
 ├── 安装vector-design技能.bat       安装 vector-design + plasmid-map 技能到用户目录
 ├── 配置ZCode-MCP.bat              把 OpenCloning MCP 写入 ZCode 用户配置（先备份）
 ├── 配置VSCode-MCP.bat             把 OpenCloning MCP 写入 VS Code 用户 mcp.json（先备份）
+├── 创建快捷方式.bat                生成相对路径快捷方式：UGENE + OpenCloning / OpenCloning MCP / 流程启动器
+├── manual/                        离线手册（UGENE 用户手册 740 页 + OpenCloning 文档 + 修改说明 + 技能）
 ├── README-Portable.md              使用说明
 ├── RELEASE_NOTES.md                本文件
 ├── THIRD_PARTY_LICENSES/           OpenCloning MIT 许可证等
+├── icons/                           ugene.ico、opencloning.ico（快捷方式图标）
 └── UGENE/                          UGENE 53.1 portable（已换肤）
     ├── UGENE.ini                   Geneious 配色 + 非标签页窗口 + 其它便携定制
     ├── CustomExternalToolConfig/opencloning_bridge.xml

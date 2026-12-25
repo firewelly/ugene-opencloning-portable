@@ -8,15 +8,17 @@
 
 ```
 UGENE-OpenCloning-Portable\
+├── UGENE-OpenCloning-Launcher.exe   ← 图形流程启动器（选择流程/工具/手册）
 ├── 启动UGENE-OpenCloning.bat        ← 启动 UGENE 便携版
 ├── 启动OpenCloningMCP.bat           ← 启动 OpenCloning MCP server (http://localhost:8002/mcp)
 ├── 安装vector-design技能.bat        ← 安装 vector-design + plasmid-map 到 %USERPROFILE%\.agents\skills
 ├── 配置ZCode-MCP.bat                ← 把 OpenCloning MCP 注册进当前用户的 ZCode 配置
 ├── 配置VSCode-MCP.bat               ← 把 OpenCloning MCP 注册进当前用户的 VS Code mcp.json
-├── 创建快捷方式.bat                 ← 在便携包根目录和桌面创建带图标的快捷方式（UGENE + OpenCloning / OpenCloning MCP）
+├── 创建快捷方式.bat                 ← 在根目录和桌面创建相对路径快捷方式（UGENE + OpenCloning / OpenCloning MCP / 流程启动器）
+├── manual\                           ← 离线手册（UGENE 官方手册 + OpenCloning 文档 + 修改说明 + 技能）
 ├── README-Portable.md               ← 本文件
 ├── RELEASE_NOTES.md                 ← 版本说明与修改清单
-├── create_shortcuts.ps1             ← 快捷方式生成脚本（由 创建快捷方式.bat 调用）
+├── create_shortcuts.py              ← 相对路径快捷方式生成脚本（由 创建快捷方式.bat 调用）
 ├── icons\                           ← ugene.ico / opencloning.ico（快捷方式图标）
 ├── THIRD_PARTY_LICENSES\            ← OpenCloning MIT 等许可证
 └── UGENE\

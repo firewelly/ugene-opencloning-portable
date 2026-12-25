@@ -97,10 +97,21 @@ def main() -> int:
     shutil.copy2(ROOT / "config" / "portable" / "RELEASE_NOTES.md", DIST / "RELEASE_NOTES.md")
     copy_tree(ROOT / "config" / "portable" / "THIRD_PARTY_LICENSES", DIST / "THIRD_PARTY_LICENSES", ignore=ignore_pyc)
     copy_tree(ROOT / "config" / "portable" / "icons", DIST / "icons", ignore=ignore_pyc)
-    shutil.copy2(ROOT / "config" / "portable" / "create_shortcuts.ps1", DIST / "create_shortcuts.ps1")
+    shutil.copy2(ROOT / "config" / "portable" / "create_shortcuts.py", DIST / "create_shortcuts.py")
+    launcher_exe = ROOT / "launcher" / "UGENE-OpenCloning-Launcher.exe"
+    if launcher_exe.is_file():
+        shutil.copy2(launcher_exe, DIST / "UGENE-OpenCloning-Launcher.exe")
+    if (ROOT / "manual").is_dir():
+        copy_tree(ROOT / "manual", DIST / "manual", ignore=ignore_pyc)
     (DIST / "创建快捷方式.bat").write_text(
         "@echo off\n"
-        "powershell -NoProfile -ExecutionPolicy Bypass -File \"%~dp0create_shortcuts.ps1\" %*\n"
+        "setlocal\n"
+        "set \"PY=%~dp0UGENE\\opencloning\\runtime\\python\\python.exe\"\n"
+        "if not exist \"%PY%\" (\n"
+        "  echo [shortcuts] bundled python not found: \"%PY%\"\n"
+        "  exit /b 9009\n"
+        ")\n"
+        "\"%PY%\" \"%~dp0create_shortcuts.py\" %*\n"
         "pause\n",
         encoding="ascii",
     )
